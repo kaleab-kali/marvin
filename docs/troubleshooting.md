@@ -32,6 +32,10 @@ The cost column must contain finite numeric values. Marvin accepts common
 currency markers such as `$12.34`, `USD 12.34`, and `12.34 USD`, but rejects
 empty, non-numeric, `NaN`, and infinite values.
 
+If Marvin reports `invalid cost: missing numeric amount`, check the cost field on
+the reported line. A currency symbol alone (for example, `$` or `(£)`) is not
+a cost. Include the amount, such as `$0.00` for a zero cost.
+
 ## `analyze produced no records after applying filters`
 
 Marvin parsed the CSV, but local filters removed every record. Check:

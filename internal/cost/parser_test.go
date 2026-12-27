@@ -159,6 +159,17 @@ func TestParseCostValue(t *testing.T) {
 	}
 }
 
+func TestParseCostValueRejectsMissingAmount(t *testing.T) {
+	for _, input := range []string{"$", "€", "£", "($)", " € "} {
+		t.Run(input, func(t *testing.T) {
+			_, err := parseCostValue(input)
+			if err == nil || err.Error() != "missing numeric amount" {
+				t.Fatalf("expected a missing amount error, got %v", err)
+			}
+		})
+	}
+}
+
 func TestParseCostValueRejectsNonFiniteValues(t *testing.T) {
 	for _, input := range []string{"NaN", "Inf", "+Inf", "-Inf", "USD NaN", "GBP +Inf"} {
 		t.Run(input, func(t *testing.T) {

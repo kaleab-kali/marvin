@@ -242,6 +242,9 @@ func parseCostValue(value string) (float64, error) {
 	value = strings.ReplaceAll(value, "€", "")
 	value = strings.ReplaceAll(value, "£", "")
 	value = strings.TrimSpace(value)
+	if value == "" {
+		return 0, errors.New("missing numeric amount")
+	}
 
 	fields := strings.Fields(value)
 	if len(fields) == 2 {

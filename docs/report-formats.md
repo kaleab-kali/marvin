@@ -6,6 +6,9 @@ analysis summary.
 Use terminal or Markdown for human review. Use JSON or CSV when another tool
 needs to consume the report.
 
+To compare the three formats below, run the examples from the repository root
+with the [sample export](../fixtures/sample-cost-explorer.csv).
+
 The `validate` and `inspect` commands also support terminal and JSON output for
 checking parsed CSV contents before running analysis.
 
@@ -27,19 +30,44 @@ changes, service spend with share of total spend, and warnings.
 Markdown is useful for pull requests, incident notes, and shared reports:
 
 ```sh
-marvin analyze --format markdown --output cost-report.md cost-explorer.csv
-marvin analyze --format md cost-explorer.csv
+marvin analyze --format markdown --output cost-report.md fixtures/sample-cost-explorer.csv
+marvin analyze --format md fixtures/sample-cost-explorer.csv
 ```
 
 The Markdown report contains the same sections as the terminal report, formatted
 as headings, tables, and warning bullets.
+
+The start of `cost-report.md` shows the total and the monthly breakdown:
+
+```markdown
+# Marvin Cost Report
+
+Total spend: **$311.59**
+
+## Monthly Spend
+
+| Month | Cost |
+| --- | ---: |
+| 2026-01 | $143.22 |
+| 2026-02 | $168.37 |
+```
 
 ## JSON
 
 JSON is best for automation:
 
 ```sh
-marvin analyze --format json cost-explorer.csv
+marvin analyze --format json fixtures/sample-cost-explorer.csv
+```
+
+For example, a CI job can read the first entry in `monthly_spend` without
+parsing a currency symbol:
+
+```json
+{
+  "month": "2026-01",
+  "cost": 143.22
+}
 ```
 
 Top-level fields:
@@ -70,11 +98,21 @@ Warning rows use these `type` values:
 CSV is useful for spreadsheets and simple pipelines:
 
 ```sh
-marvin analyze --format csv --output cost-report.csv cost-explorer.csv
+marvin analyze --format csv --output cost-report.csv fixtures/sample-cost-explorer.csv
 ```
 
 CSV reports use one header row and then mixed section rows. The `section`
 column identifies how to interpret the row.
+
+Here are the first four lines of `cost-report.csv`. Filter on
+`section = monthly_spend` to chart monthly costs without counting the total.
+
+```csv
+section,month,previous_month,service,currency,cost,share_percent,previous_cost,change,change_percent,warning_type,limit,actual,previous
+total,,,,USD,311.59,,,,,,,,
+monthly_spend,2026-01,,,USD,143.22,,,,,,,,
+monthly_spend,2026-02,,,USD,168.37,,,,,,,,
+```
 
 Columns:
 

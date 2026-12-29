@@ -1328,7 +1328,7 @@ Flags:
   --config <path>                       Load warning rules from a JSON config file.
   --currency <code>                     Include only records for this currency code.
   --fail-on-warning                     Exit with code 3 when warnings are present.
-  --format <terminal|markdown|json|csv> Output format. Defaults to terminal.
+  --format <terminal|markdown|json|csv> Output format. Defaults to terminal. Aliases: text, md.
   --from <YYYY-MM>                     Include records from this month onward.
   --ignore-service <service>           Exclude a service from totals and warnings. Repeatable.
   --min-service-spend <amount>         Hide service rows below this spend amount.

@@ -82,4 +82,5 @@ semantic versioning after the first tagged release.
 
 ### Fixed
 
+- List the `text` and `md` aliases for `--format` in `marvin analyze --help`.
 - Reject non-finite cost values such as `NaN` and `Inf` during CSV parsing.

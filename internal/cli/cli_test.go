@@ -1544,6 +1544,20 @@ func TestAnalyzeWritesMarkdownReport(t *testing.T) {
 	}
 }
 
+func TestAnalyzeHelpListsFormatAliases(t *testing.T) {
+	var stdout bytes.Buffer
+	var stderr bytes.Buffer
+
+	code := Run([]string{"analyze", "--help"}, &stdout, &stderr)
+
+	if code != ExitOK {
+		t.Fatalf("expected exit code %d, got %d with stderr %q", ExitOK, code, stderr.String())
+	}
+	if !strings.Contains(stdout.String(), "Aliases: text, md.") {
+		t.Fatalf("expected format aliases in analyze help, got:\n%s", stdout.String())
+	}
+}
+
 func TestAnalyzeAcceptsMarkdownFormatAlias(t *testing.T) {
 	csvPath := writeTempCSV(t, `Start Date,Service,Unblended Cost,Currency
 2026-01-01,Amazon EC2,100,USD
